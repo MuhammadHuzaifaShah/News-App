@@ -1,5 +1,4 @@
 import React, { Component } from "react";
-
 export class NewsItem extends Component {
   render() {
     let { title, description, imageUrl, newsUrl, author, date, source } =
@@ -12,12 +11,16 @@ export class NewsItem extends Component {
           </span>
           <img
             src={
-              !imageUrl
-                ? "https://s.yimg.com/lo/mysterio/api/c83471364a1611b20d088b6afcd346a1432db59168936f996761635fdbe38f94/lightyear_networkapi/resizefill_w1200;quality_80;format_webp/https:%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2F2026-07%2F51ef7904-31d6-4875-abbe-db5bdf1ba9c9"
-                : imageUrl
+              imageUrl ||
+              "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSnMNPw9gOHPFj7U-Utvv_v3q26hrxkoGYxhlJAGERCA&s"
             }
+            onError={(e) => {
+              e.target.onerror = null; // prevents an infinite loop
+              e.target.src =
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSnMNPw9gOHPFj7U-Utvv_v3q26hrxkoGYxhlJAGERCA&s";
+            }}
+            alt={title}
             className="card-img-top"
-            alt="..."
           />
           <div className="card-body">
             <h5 className="card-title">{title}</h5>
