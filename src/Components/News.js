@@ -42,7 +42,7 @@ document.title=`${this.capitalizeFirstLetter(this.props.category)}-NewsMonkey`;
     this.setState({
       articles: parsedData.articles,
       totalResults: parsedData.totalResults,
-      loading: false,
+      loading: false
     });
     this.props.setProgress(100)
   }
